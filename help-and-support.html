@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help &amp; Support – Mission LiFE Game</title>
+  <style>
+    :root {
+      --bg: #f3faf5;
+      --surface: #ffffff;
+      --surface-soft: #e9f7ee;
+      --primary: #0f6e43;
+      --primary-dark: #0a4d2e;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --text: #162920;
+      --text-muted: #4b6357;
+      --border: #d7e9de;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 110, 67, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #0f6e43);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #0d5c38 0%, #16804e 60%, #1f9b5e 100%);
+      color: #ffffff;
+      padding: 44px 20px 56px;
+    }
+
+    .hero-inner {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #dcfce7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      color: rgba(236, 253, 245, 0.94);
+      max-width: 720px;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 940px;
+      margin: -26px auto 56px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Quick Jump Cards */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin: 22px 0 8px;
+    }
+
+    .card h4 {
+      font-size: 1rem;
+      color: var(--text);
+      margin: 14px 0 6px;
+    }
+
+    .card p + p {
+      margin-top: 10px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 12px 0 18px;
+      font-size: 0.94rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* How to Play Cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .step-box h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.06rem;
+    }
+
+    .step-box p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .step-box ul,
+    .step-box ol {
+      font-size: 0.93rem;
+    }
+
+    .remember-box {
+      margin-top: 18px;
+      padding: 15px 18px;
+      background: var(--accent-soft);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      color: #78350f;
+      font-size: 0.96rem;
+    }
+
+    /* FAQ Accordions */
+    .faq-group-title {
+      font-size: 1.08rem;
+      color: var(--primary);
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item .faq-answer {
+      padding: 0 18px 16px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: linear-gradient(135deg, #e9f7ee 0%, #f7fcf9 100%);
+      border: 1px solid #c6e6d1;
+      border-radius: 14px;
+      padding: 22px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .contact-box strong {
+      color: var(--primary-dark);
+    }
+
+    /* Legal sections */
+    .legal-section {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legal-section:first-of-type {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .closing-banner {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px; }
+      .hero { padding: 36px 18px 46px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Mission LiFE
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="about-mission-life.html">About Mission LiFE</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy-policy">Privacy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <span class="eyebrow">Mission LiFE Game</span>
+      <h1>Help &amp; Support</h1>
+      <p>
+        Everything you need to play, learn and go green — including gameplay guides, frequently
+        asked questions, support contact details, our Privacy Policy, and Terms &amp; Conditions.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <nav class="quick-grid" aria-label="Quick sections">
+      <a class="quick-card" href="#how-to-play">How to Play</a>
+      <a class="quick-card" href="#faqs">FAQs</a>
+      <a class="quick-card" href="#contact">Contact Us</a>
+      <a class="quick-card" href="#privacy-policy">Privacy Policy</a>
+      <a class="quick-card" href="#terms">Terms &amp; Conditions</a>
+    </nav>
+
+    <!-- HOW TO PLAY -->
+    <section class="card" id="how-to-play" aria-labelledby="how-to-play-heading">
+      <h2 id="how-to-play-heading">How to Play</h2>
+      <p><strong>Welcome to Mission LiFE Game – Play, Learn and Go Green!</strong></p>
+      <p class="muted">
+        Explore environmental awareness through interactive games, quizzes and daily challenges.
+        Earn Eco XP, unlock achievements and develop sustainable lifestyle habits.
+      </p>
+
+      <div class="steps-grid">
+        <article class="step-box">
+          <h3>1. Getting Started</h3>
+          <ul>
+            <li>Open the Mission LiFE Game application.</li>
+            <li>Sign in using your Google account or register using your email address.</li>
+            <li>Complete your profile by adding your display name, avatar and school name (optional).</li>
+            <li>Explore the home screen to access games, quizzes, daily rewards, leaderboard and green tips.</li>
+            <li>Start your journey towards becoming an environmental champion!</li>
+          </ul>
+        </article>
+
+        <article class="step-box">
+          <h3>2. Snake &amp; Ladder – Play with Eco Bot</h3>
+          <p>Enjoy the traditional Snake &amp; Ladder game with an environmental awareness theme.</p>
+          <h4>How to Play:</h4>
+          <ul>
+            <li>Select the Snake &amp; Ladder game from the home screen.</li>
+            <li>Start the game against the Eco Bot.</li>
+            <li>Roll the dice to determine the number of steps to move.</li>
+            <li>Move your game token according to the number shown on the dice.</li>
+            <li>Climb eco-friendly ladders to move forward on the board.</li>
+            <li>Avoid pollution snakes that take you backwards.</li>
+            <li>Continue playing until you reach the final square (100) to complete the game.</li>
+            <li>Learn about environmentally responsible practices while enjoying the game!</li>
+          </ul>
+        </article>
+
+        <article class="step-box">
+          <h3>3. Spin the Wheel Quiz</h3>
+          <p>Test your knowledge of environmental protection through interactive quizzes covering the seven Mission LiFE themes.</p>
+          <h4>How to Play:</h4>
+          <ul>
+            <li>Select the Spin the Wheel Quiz option.</li>
+            <li>Spin the wheel to explore the available Mission LiFE themes.</li>
+            <li>Select your preferred difficulty level: Easy, Medium or Hard.</li>
+            <li>Answer the five questions presented for the selected theme and difficulty level.</li>
+            <li>Select the answer you believe is correct for each question.</li>
+            <li>Complete all questions to view your quiz results.</li>
+            <li>Review the answers and explanations to improve your environmental knowledge.</li>
+            <li>Earn Eco XP based on your game participation and performance.</li>
+          </ul>
+        </article>
+
+        <article class="step-box">
+          <h3>4. Daily Rewards</h3>
+          <p>Maintain your green learning journey through the 30-Day Reward Calendar.</p>
+          <ul>
+            <li>Open the Daily Rewards section.</li>
+            <li>Check in daily to claim the available reward.</li>
+            <li>Maintain your daily streak.</li>
+            <li>Earn bonus Eco XP through regular participation.</li>
+            <li>Track your progress throughout the 30-day reward journey.</li>
+          </ul>
+        </article>
+
+        <article class="step-box">
+          <h3>5. Eco XP and Level Progression</h3>
+          <ul>
+            <li>Earn Eco XP by participating in games, completing quizzes and claiming eligible daily rewards.</li>
+            <li>As you accumulate Eco XP, you can progress through different Eco Ranks, starting from Energy Saver and advancing towards Planet Guardian.</li>
+            <li>Check your profile to view your current level and accumulated XP.</li>
+          </ul>
+        </article>
+
+        <article class="step-box">
+          <h3>6. Leaderboard</h3>
+          <ul>
+            <li>Open the Leaderboard section.</li>
+            <li>View your ranking based on accumulated Eco XP.</li>
+            <li>Compare your progress with other participants.</li>
+            <li>Continue participating in games and daily activities to improve your ranking.</li>
+          </ul>
+        </article>
+
+        <article class="step-box">
+          <h3>7. Today's Green Tip</h3>
+          <p>
+            Visit the home screen to discover daily environmental tips and learn simple actions
+            that can help protect the planet.
+          </p>
+        </article>
+      </div>
+
+      <div class="remember-box">
+        <strong>Remember:</strong> Small daily actions create a big impact. Play, learn and make
+        sustainable living a part of your everyday life!
+      </div>
+    </section>
+
+    <!-- FAQS -->
+    <section class="card" id="faqs" aria-labelledby="faqs-heading">
+      <h2 id="faqs-heading">Frequently Asked Questions (FAQs)</h2>
+
+      <h3 class="faq-group-title">General</h3>
+
+      <details class="faq-item" open>
+        <summary>1. What is the Mission LiFE Game?</summary>
+        <div class="faq-answer">
+          Mission LiFE Game is an interactive environmental awareness application designed to
+          educate users about sustainable lifestyle practices through games, quizzes and daily
+          activities.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>2. Is the Mission LiFE Game free to use?</summary>
+        <div class="faq-answer">
+          Yes. The application is available for free download through Google Play.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>3. Who can use this application?</summary>
+        <div class="faq-answer">
+          Students, teachers, young people and general public interested in environmental awareness
+          and sustainable living can use this application.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>4. Do I need to create an account to play?</summary>
+        <div class="faq-answer">
+          You can sign in using your Google account or register using your email address to access
+          account-based features such as profile management, saved progress and the leaderboard.
+        </div>
+      </details>
+
+      <h3 class="faq-group-title">Games and Quizzes</h3>
+
+      <details class="faq-item">
+        <summary>5. What games are available in the application?</summary>
+        <div class="faq-answer">
+          <p>The application currently offers:</p>
+          <ul>
+            <li>Snake &amp; Ladder – Play with Eco Bot.</li>
+            <li>Spin the Wheel Quiz.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>6. What is the objective of the Snake &amp; Ladder game?</summary>
+        <div class="faq-answer">
+          The objective is to reach square 100 by rolling the dice, climbing eco-friendly ladders
+          and avoiding pollution snakes while completing environmental challenges.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>7. What is the Spin the Wheel Quiz?</summary>
+        <div class="faq-answer">
+          It is an interactive quiz that tests your knowledge of the seven Mission LiFE themes
+          through environmental questions.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>8. What difficulty levels are available in the quiz?</summary>
+        <div class="faq-answer">
+          Three difficulty levels are available: Easy, Medium and Hard.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>9. Can I review my quiz answers?</summary>
+        <div class="faq-answer">
+          Yes. After completing the quiz, you can review the questions and answers to improve your
+          environmental knowledge.
+        </div>
+      </details>
+
+      <h3 class="faq-group-title">Rewards and Achievements</h3>
+
+      <details class="faq-item">
+        <summary>10. What is Eco XP?</summary>
+        <div class="faq-answer">
+          Eco XP represents the experience points earned through participation in eligible games,
+          quizzes and daily activities.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>11. How can I increase my Eco XP?</summary>
+        <div class="faq-answer">
+          Participate in available games, complete quizzes and claim eligible daily rewards.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>12. What are Eco Ranks?</summary>
+        <div class="faq-answer">
+          Eco Ranks represent your progress in the application. You can advance from Energy Saver
+          towards Planet Guardian as you accumulate Eco XP.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>13. What is the Daily Reward Calendar?</summary>
+        <div class="faq-answer">
+          It is a 30-day reward feature that encourages users to check in regularly and maintain
+          their participation streak.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>14. What is the Leaderboard?</summary>
+        <div class="faq-answer">
+          The Leaderboard displays participant rankings based on accumulated Eco XP, encouraging
+          friendly competition and environmental learning.
+        </div>
+      </details>
+
+      <h3 class="faq-group-title">Account and Technical Support</h3>
+
+      <details class="faq-item">
+        <summary>15. Why is my game progress not updating?</summary>
+        <div class="faq-answer">
+          Check your internet connection and reopen the application. If the issue continues,
+          contact the support team.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>16. What should I do if the application crashes or does not open?</summary>
+        <div class="faq-answer">
+          Try restarting the application and checking whether an updated version is available on
+          Google Play. If the problem persists, contact support.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>17. How can I report a technical problem?</summary>
+        <div class="faq-answer">
+          Send an email to <a href="mailto:envispdy@gmail.com">envispdy@gmail.com</a> with a
+          description of the issue. You may include your device model, Android version and a
+          screenshot, if available.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>18. Where can I download the application?</summary>
+        <div class="faq-answer">
+          You can download Mission LiFE Game from Google Play:<br />
+          <a href="https://play.google.com/store/apps/details?id=com.mission.life.mission_life" target="_blank" rel="noopener noreferrer">
+            https://play.google.com/store/apps/details?id=com.mission.life.mission_life
+          </a>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>19. How can I contact the support team?</summary>
+        <div class="faq-answer">
+          For technical assistance and other queries, email:
+          <a href="mailto:envispdy@gmail.com">envispdy@gmail.com</a>
+        </div>
+      </details>
+    </section>
+
+    <!-- CONTACT US -->
+    <section class="card" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Us</h2>
+      <p class="muted">For questions, feedback or technical assistance, contact:</p>
+      <div class="contact-box" style="margin-top: 12px;">
+        <strong>EIACP Programme Centre</strong>
+        <span>Puducherry Pollution Control Committee (PPCC), Government of Puducherry.</span>
+        <span>Email: <a href="mailto:envispdy@gmail.com">envispdy@gmail.com</a></span>
+        <span>
+          Google Play Application:
+          <a href="https://play.google.com/store/apps/details?id=com.mission.life.mission_life" target="_blank" rel="noopener noreferrer">
+            Mission LiFE Game on Google Play
+          </a>
+        </span>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section class="card" id="privacy-policy" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy Policy</h2>
+      <div class="meta-box">
+        <span><strong>Application Name:</strong> Mission LiFE Game</span>
+        <span><strong>Effective Date:</strong> 29 December 2026</span>
+        <span><strong>Package Name:</strong> com.mission.life.mission_life</span>
+        <span><strong>Developer:</strong> EIACP Programme Centre, Puducherry Pollution Control Committee (PPCC)</span>
+        <span><strong>Support Email:</strong> <a href="mailto:envispdy@gmail.com">envispdy@gmail.com</a></span>
+      </div>
+
+      <div class="legal-section">
+        <h3>1. Introduction</h3>
+        <p>
+          The Mission LiFE Game application is an environmental awareness and educational mobile
+          application developed to encourage individuals to adopt sustainable lifestyle practices
+          through interactive games, quizzes and learning activities.
+        </p>
+        <p>
+          This Privacy Policy explains how information is collected, used, stored and protected when
+          you access or use the application.
+        </p>
+        <p>
+          By using this application, you acknowledge that you have read and understood this Privacy
+          Policy.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h3>2. Information We Collect</h3>
+        <p>Depending on the features you use, the application may collect or process the following information:</p>
+
+        <h4>A. Account and Profile Information</h4>
+        <p>When you register or sign in using Google Sign-In or email authentication, the following information may be processed:</p>
+        <ul>
+          <li>Display name.</li>
+          <li>Email address.</li>
+          <li>Unique user identification generated through Firebase Authentication.</li>
+          <li>Profile picture or avatar, where provided.</li>
+          <li>School name, if voluntarily provided.</li>
+        </ul>
+
+        <h4>B. Gameplay and Progress Information</h4>
+        <p>To provide game-related features and maintain your progress, the application may store:</p>
+        <ul>
+          <li>Accumulated Eco XP points.</li>
+          <li>Current Eco Rank and level.</li>
+          <li>Quiz participation and completion records.</li>
+          <li>Game progress.</li>
+          <li>Daily reward check-in records and streak information.</li>
+          <li>Leaderboard-related information.</li>
+        </ul>
+
+        <h4>C. Device and Connectivity Information</h4>
+        <p>
+          The application may check internet connectivity to support account authentication,
+          synchronisation and online features.
+        </p>
+
+        <h4>D. Information We Do Not Intentionally Collect</h4>
+        <p>The application is not designed to collect:</p>
+        <ul>
+          <li>Precise GPS location information.</li>
+          <li>Payment or financial information.</li>
+          <li>Sensitive personal information unrelated to the application's educational purpose.</li>
+        </ul>
+        <p>
+          The application does not sell users' personal information or use it for third-party
+          behavioural advertising.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h3>3. How We Use Your Information</h3>
+        <p>Information processed through the application is used for the following purposes:</p>
+        <ul>
+          <li>To create and authenticate user accounts.</li>
+          <li>To manage user profiles.</li>
+          <li>To save and synchronise game progress.</li>
+          <li>To maintain Eco XP, levels and daily reward records.</li>
+          <li>To display participant rankings on the in-app leaderboard.</li>
+          <li>To provide quizzes, games and environmental learning activities.</li>
+          <li>To provide technical assistance and respond to user enquiries.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>4. Third-Party Services</h3>
+        <p>The application uses Google services and Firebase technologies to provide certain features, which may include:</p>
+        <ul>
+          <li>Firebase Authentication for account registration and sign-in.</li>
+          <li>Google Sign-In for authentication.</li>
+          <li>Cloud Firestore for storing and synchronising application data.</li>
+        </ul>
+        <p>These services may process information in accordance with their respective privacy policies.</p>
+        <p>For more information:</p>
+        <ul>
+          <li>
+            Google Privacy Policy:
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+              https://policies.google.com/privacy
+            </a>
+          </li>
+          <li>
+            Firebase Privacy and Security:
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">
+              https://firebase.google.com/support/privacy
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>5. Data Storage and Security</h3>
+        <p>The application uses appropriate technical measures to protect information processed through its services.</p>
+        <p>Information may be stored using Firebase cloud services and local device storage, depending on the application functionality.</p>
+        <p>Reasonable measures are taken to prevent unauthorised access, alteration, disclosure or destruction of information.</p>
+        <p>However, no electronic storage or internet transmission method can be guaranteed to be completely secure.</p>
+      </div>
+
+      <div class="legal-section">
+        <h3>6. Leaderboard and Public Visibility</h3>
+        <p>The application provides a leaderboard to encourage friendly competition and environmental learning.</p>
+        <p>Depending on your participation, the following profile information may be visible to other application users:</p>
+        <ul>
+          <li>Display name.</li>
+          <li>School name, if provided.</li>
+          <li>Profile avatar.</li>
+          <li>Accumulated Eco XP points.</li>
+        </ul>
+        <p>Your registered email address is not intended to be displayed publicly on the leaderboard.</p>
+      </div>
+
+      <div class="legal-section">
+        <h3>7. Children's Privacy</h3>
+        <p>Mission LiFE Game is an educational application intended for students and the general public.</p>
+        <p>Children should use the application under appropriate parental, guardian or teacher guidance, where required.</p>
+        <p>
+          We aim to collect only information necessary to provide the application's features.
+          Parents or guardians who have concerns regarding their child's personal information may
+          contact the support team.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h3>8. Data Retention and Account Deletion</h3>
+        <p>Account and gameplay information may be retained while the account remains active or as necessary to provide the application services.</p>
+        <p>Users may request deletion of their accounts and associated personal information by sending an email from their registered email address.</p>
+        <div class="meta-box">
+          <span>
+            <strong>Account Deletion Email:</strong>
+            <a href="mailto:envispdy@gmail.com?subject=Delete%20My%20Mission%20LiFE%20Account">envispdy@gmail.com</a>
+          </span>
+          <span><strong>Subject:</strong> Delete My Mission LiFE Account</span>
+        </div>
+        <p>Verified deletion requests will be processed within 30 days, subject to applicable legal and technical requirements.</p>
+      </div>
+
+      <div class="legal-section">
+        <h3>9. User Rights</h3>
+        <p>Users may contact the application support team to:</p>
+        <ul>
+          <li>Request information about their personal data.</li>
+          <li>Request correction of inaccurate profile information.</li>
+          <li>Request deletion of their account and associated information.</li>
+          <li>Raise concerns regarding privacy and data protection.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>10. Changes to This Privacy Policy</h3>
+        <p>This Privacy Policy may be updated periodically to reflect changes in application functionality, technology or applicable legal requirements.</p>
+        <p>Any revised policy will be published on the designated Privacy Policy webpage with an updated effective date.</p>
+      </div>
+
+      <div class="legal-section">
+        <h3>11. Contact Information</h3>
+        <p>For questions, suggestions or concerns regarding this Privacy Policy, please contact:</p>
+        <p>
+          <strong>EIACP Programme Centre</strong><br />
+          Puducherry Pollution Control Committee (PPCC), Government of Puducherry.<br />
+          Email: <a href="mailto:envispdy@gmail.com">envispdy@gmail.com</a>
+        </p>
+        <p class="muted">By using Mission LiFE Game, you acknowledge that you have read this Privacy Policy.</p>
+      </div>
+    </section>
+
+    <!-- TERMS AND CONDITIONS -->
+    <section class="card" id="terms" aria-labelledby="terms-heading">
+      <h2 id="terms-heading">Terms and Conditions</h2>
+      <div class="meta-box">
+        <span><strong>Application Name:</strong> Mission LiFE Game</span>
+        <span><strong>Effective Date:</strong> 29 December 2026</span>
+      </div>
+      <p>
+        Welcome to Mission LiFE Game. These Terms and Conditions govern your access to and use of
+        the Mission LiFE Game mobile application.
+      </p>
+      <p>
+        By downloading, accessing or using this application, you agree to comply with these Terms
+        and Conditions.
+      </p>
+
+      <div class="legal-section">
+        <h3>1. About the Application</h3>
+        <p>
+          Mission LiFE Game is an educational mobile application developed to promote environmental
+          awareness and sustainable lifestyle practices through interactive games, quizzes and other
+          learning activities.
+        </p>
+        <p>The application includes features such as:</p>
+        <ul>
+          <li>Snake &amp; Ladder – Play with Eco Bot.</li>
+          <li>Spin the Wheel Quiz.</li>
+          <li>Daily Reward Calendar.</li>
+          <li>Eco XP and Level Progression.</li>
+          <li>Leaderboard.</li>
+          <li>User Profile.</li>
+          <li>Today's Green Tip.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>2. Eligibility</h3>
+        <ul>
+          <li>The application is intended for students, educators and general public interested in environmental awareness.</li>
+          <li>Users must provide accurate information when creating an account.</li>
+          <li>Children should use the application with appropriate parental, guardian or teacher guidance, where required by applicable law and platform policies.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>3. User Accounts</h3>
+        <p>Users may access account-based features through Google Sign-In or email authentication.</p>
+        <p>Users are responsible for:</p>
+        <ul>
+          <li>Providing accurate account information.</li>
+          <li>Maintaining the confidentiality of their login credentials.</li>
+          <li>Using their accounts responsibly.</li>
+          <li>Not attempting to access another user's account without permission.</li>
+        </ul>
+        <p>The application team reserves the right to restrict access to accounts involved in misuse, fraudulent activities or violations of these Terms.</p>
+      </div>
+
+      <div class="legal-section">
+        <h3>4. Rules of Gameplay</h3>
+        <p>Users agree to participate in the games and quizzes fairly and responsibly.</p>
+
+        <h4>Snake &amp; Ladder Game</h4>
+        <ul>
+          <li>Players must follow the game rules and dice movements.</li>
+          <li>The objective is to reach the final square on the board.</li>
+          <li>Environmental challenges should be answered honestly.</li>
+          <li>Users must not attempt to manipulate game results or exploit technical vulnerabilities.</li>
+        </ul>
+
+        <h4>Spin the Wheel Quiz</h4>
+        <ul>
+          <li>Users can participate in quizzes covering the seven Mission LiFE themes.</li>
+          <li>Available difficulty levels include Easy, Medium and Hard.</li>
+          <li>Users should select answers independently and participate fairly.</li>
+          <li>Quiz results and scores are intended for educational and entertainment purposes.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>5. Eco XP, Rewards and Leaderboard</h3>
+        <ul>
+          <li>Eco XP and Eco Ranks are in-app progression features intended to encourage participation and environmental learning.</li>
+          <li>Eco XP is awarded according to the application's configured game and reward mechanisms.</li>
+          <li>Daily rewards are subject to the availability and functioning of the reward system.</li>
+          <li>Leaderboard rankings are based on the applicable scoring mechanism.</li>
+          <li>The application team may correct inaccurate scores or remove manipulated records.</li>
+          <li>Eco XP, ranks and rewards have no monetary value and cannot be exchanged for cash or transferred outside the application.</li>
+          <li>The application team reserves the right to modify game scoring, reward mechanisms and leaderboard features when necessary.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>6. Acceptable Use</h3>
+        <p>Users agree not to:</p>
+        <ul>
+          <li>Misuse the application or its features.</li>
+          <li>Attempt unauthorised access to application systems or databases.</li>
+          <li>Manipulate scores, rewards or leaderboard rankings.</li>
+          <li>Upload inappropriate, offensive or unlawful profile content.</li>
+          <li>Interfere with the application's normal functioning.</li>
+          <li>Use automated methods or software to exploit game features.</li>
+          <li>Engage in activities that may compromise the security or integrity of the application.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>7. Intellectual Property Rights</h3>
+        <ul>
+          <li>The application, including its design, graphics, logos, text, educational materials and other content, is protected by applicable intellectual property laws.</li>
+          <li>Users may access and use the content for personal educational purposes.</li>
+          <li>Reproduction, modification, distribution or commercial use of application content without appropriate permission is not permitted.</li>
+          <li>Official government and Mission LiFE logos and materials remain subject to their respective ownership and usage conditions.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>8. Educational Content Disclaimer</h3>
+        <ul>
+          <li>The environmental information, questions, tips and educational materials provided through the application are intended for general awareness and educational purposes.</li>
+          <li>Although reasonable efforts are made to maintain accuracy, the application does not guarantee that all information will be complete, current or free from errors.</li>
+          <li>Users are encouraged to refer to official government and environmental sources for authoritative information.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>9. Third-Party Services</h3>
+        <ul>
+          <li>Certain application features may depend on third-party services, including Google and Firebase.</li>
+          <li>The availability and operation of such services are subject to the respective third-party terms and policies.</li>
+          <li>The application team is not responsible for interruptions or changes caused by third-party service providers beyond its reasonable control.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>10. Application Availability and Updates</h3>
+        <ul>
+          <li>The application team may periodically update, modify, improve or discontinue certain features to maintain and enhance the application.</li>
+          <li>Continuous availability of the application or its online services is not guaranteed.</li>
+          <li>Users are encouraged to install the latest available application updates.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>11. Limitation of Liability</h3>
+        <ul>
+          <li>The application is provided for educational and awareness purposes.</li>
+          <li>To the extent permitted by applicable law, the application developer shall not be liable for losses arising from temporary service interruptions, technical issues, unauthorised access beyond reasonable security measures or reliance on educational content.</li>
+          <li>Nothing in these Terms excludes liability that cannot legally be excluded.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>12. Account Suspension and Termination</h3>
+        <ul>
+          <li>The application team may suspend or restrict access to an account if a user violates these Terms, manipulates application features or engages in activities that compromise application security.</li>
+          <li>Users may request account deletion by contacting the support team.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>13. Changes to These Terms</h3>
+        <ul>
+          <li>These Terms and Conditions may be revised periodically.</li>
+          <li>Updated terms will be published through the application or the designated website.</li>
+          <li>Continued use of the application after the revised terms take effect constitutes acceptance of the updated terms, to the extent permitted by applicable law.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>14. Governing Law and Jurisdiction</h3>
+        <ul>
+          <li>These Terms and Conditions shall be governed by the applicable laws of India.</li>
+          <li>Subject to applicable law, disputes relating to the use of the application shall be subject to the jurisdiction of the competent courts in Puducherry, India.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h3>15. Contact Us</h3>
+        <p>For questions, feedback or technical assistance, contact:</p>
+        <p>
+          <strong>EIACP Programme Centre</strong><br />
+          Puducherry Pollution Control Committee (PPCC), Government of Puducherry.<br />
+          Email: <a href="mailto:envispdy@gmail.com">envispdy@gmail.com</a><br />
+          Google Play Application:
+          <a href="https://play.google.com/store/apps/details?id=com.mission.life.mission_life" target="_blank" rel="noopener noreferrer">
+            https://play.google.com/store/apps/details?id=com.mission.life.mission_life
+          </a>
+        </p>
+      </div>
+
+      <div class="closing-banner">
+        Thank you for using Mission LiFE Game. Play, Learn and Go Green!
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Mission LiFE Game &middot;
+      <a href="about-mission-life.html">About Mission LiFE</a>
+    </p>
+  </footer>
+</body>
+</html>
+

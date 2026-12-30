@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Mission LiFE – Lifestyle for Environment</title>
+  <style>
+    :root {
+      --bg: #f3faf5;
+      --surface: #ffffff;
+      --surface-soft: #e9f7ee;
+      --primary: #0f6e43;
+      --primary-dark: #0a4d2e;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --text: #162920;
+      --text-muted: #4b6357;
+      --border: #d7e9de;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 110, 67, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #0f6e43);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #0d5c38 0%, #16804e 60%, #1f9b5e 100%);
+      color: #ffffff;
+      padding: 48px 20px 56px;
+    }
+
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #dcfce7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(236, 253, 245, 0.94);
+      max-width: 720px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 920px;
+      margin: -24px auto 56px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p + p {
+      margin-top: 12px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    /* Three Phases */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .phase-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .phase-tag {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .phase-card h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .phase-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Callout Banner */
+    .callout {
+      background: linear-gradient(135deg, #e9f7ee 0%, #fef9e7 100%);
+      border: 1px solid #c6e6d1;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      text-align: center;
+    }
+
+    .callout h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .callout p {
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hashtags {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.02rem;
+    }
+
+    /* Seven Themes */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .theme-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .theme-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .theme-card h3 {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+
+    .theme-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .do-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    .theme-card ul,
+    .game-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .pro-planet-note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: var(--accent-soft);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      color: #78350f;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* About the Games */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .game-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .game-card h3 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .game-card > p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px; }
+      .hero { padding: 36px 18px 46px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#about">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Mission LiFE
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="#about" aria-current="page">About</a>
+        <a href="#phases">Three Phases</a>
+        <a href="#themes">7 Themes</a>
+        <a href="#games">Games</a>
+        <a href="help-and-support.html">Help &amp; Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="about">
+    <div class="hero-inner">
+      <span class="eyebrow">About Mission LiFE</span>
+      <h1>Lifestyle for Environment</h1>
+      <p>
+        <strong>Mission LiFE – Lifestyle for Environment</strong> is an India-led global mass movement
+        that aims to encourage individuals and communities to take positive actions to protect and
+        preserve the environment.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="card" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Mission LiFE</h2>
+      <p>
+        Mission LiFE recognises that Indian culture and traditional living practices are inherently
+        sustainable. It emphasises conserving precious natural resources and living in harmony with
+        nature.
+      </p>
+      <p>
+        The mission encourages people to make environmentally responsible choices in their everyday
+        lives, including the food they eat, the products they buy, the homes they live in, and the
+        water and energy they consume.
+      </p>
+    </section>
+
+    <section class="card" id="phases" aria-labelledby="phases-heading">
+      <h2 id="phases-heading">Three Phases of Mission LiFE</h2>
+      <div class="phases-grid">
+        <article class="phase-card">
+          <span class="phase-tag">Phase I</span>
+          <h3>Change in Demand</h3>
+          <p>
+            Encouraging individuals across the world to practise simple yet effective
+            environment-friendly actions in their daily lives.
+          </p>
+        </article>
+        <article class="phase-card">
+          <span class="phase-tag">Phase II</span>
+          <h3>Change in Supply</h3>
+          <p>
+            Encouraging industries and markets to respond to changing consumer demand by adapting
+            their supply and procurement practices.
+          </p>
+        </article>
+        <article class="phase-card">
+          <span class="phase-tag">Phase III</span>
+          <h3>Change in Policy</h3>
+          <p>
+            Encouraging large-scale changes in industrial and government policies to support
+            sustainable consumption and production.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="callout" aria-labelledby="join-heading">
+      <h2 id="join-heading">Join the Movement</h2>
+      <p>
+        Small actions by individuals and communities can make a significant difference. Let us work
+        together towards a sustainable future.
+      </p>
+      <p class="hashtags">Join the movement. #ChooseLiFE</p>
+    </section>
+
+    <section class="card" id="themes" aria-labelledby="themes-heading">
+      <h2 id="themes-heading">Seven Themes of Mission LiFE</h2>
+      <p class="muted">
+        Mission LiFE encourages everyone to adopt simple, practical and sustainable habits through
+        seven key themes.
+      </p>
+
+      <div class="themes-grid">
+        <article class="theme-card">
+          <div class="theme-header">
+            <span class="theme-num">1</span>
+            <h3>Save Energy</h3>
+          </div>
+          <p class="theme-desc">
+            Reduce energy consumption to conserve natural resources, lower greenhouse gas emissions
+            and help address climate change.
+          </p>
+          <div class="do-label">What can you do?</div>
+          <ul>
+            <li>Switch off lights and appliances when not in use.</li>
+            <li>Use LED bulbs and tube lights.</li>
+            <li>Prefer public transport, bicycles and carpooling.</li>
+            <li>Choose renewable energy wherever possible.</li>
+            <li>Keep air conditioners at 24°C.</li>
+          </ul>
+        </article>
+
+        <article class="theme-card">
+          <div class="theme-header">
+            <span class="theme-num">2</span>
+            <h3>Save Water</h3>
+          </div>
+          <p class="theme-desc">
+            Water is essential for all living beings. Saving water helps secure adequate supplies
+            for present and future generations and protects ecosystems and biodiversity.
+          </p>
+          <div class="do-label">What can you do?</div>
+          <ul>
+            <li>Turn off running taps when not in use.</li>
+            <li>Fix leaking taps and water pipes.</li>
+            <li>Install rainwater-harvesting systems.</li>
+            <li>Use buckets instead of hose pipes.</li>
+            <li>Reuse water wherever possible.</li>
+          </ul>
+        </article>
+
+        <article class="theme-card">
+          <div class="theme-header">
+            <span class="theme-num">3</span>
+            <h3>Say No to Single-Use Plastic</h3>
+          </div>
+          <p class="theme-desc">
+            Reduce dependence on single-use plastics to prevent pollution, conserve natural
+            resources and protect wildlife and ecosystems.
+          </p>
+          <div class="do-label">What can you do?</div>
+          <ul>
+            <li>Carry cloth bags for shopping.</li>
+            <li>Use reusable water bottles.</li>
+            <li>Prefer non-plastic, eco-friendly cutlery.</li>
+            <li>Reuse glass containers and packaging.</li>
+            <li>Participate in clean-up drives.</li>
+          </ul>
+        </article>
+
+        <article class="theme-card">
+          <div class="theme-header">
+            <span class="theme-num">4</span>
+            <h3>Reduce E-Waste</h3>
+          </div>
+          <p class="theme-desc">
+            Electronic waste can contain hazardous materials that harm the environment and human
+            health. Proper recycling also helps recover valuable materials.
+          </p>
+          <div class="do-label">What can you do?</div>
+          <ul>
+            <li>Repair and reuse electronic devices.</li>
+            <li>Dispose of old gadgets through authorised e-waste recycling facilities.</li>
+            <li>Use rechargeable batteries.</li>
+            <li>Avoid discarding electronic devices unnecessarily.</li>
+          </ul>
+        </article>
+
+        <article class="theme-card">
+          <div class="theme-header">
+            <span class="theme-num">5</span>
+            <h3>Adopt Sustainable Food Systems</h3>
+          </div>
+          <p class="theme-desc">
+            Choose locally available and seasonal foods, support local farmers and reduce food
+            wastage to promote sustainable food systems.
+          </p>
+          <div class="do-label">What can you do?</div>
+          <ul>
+            <li>Prefer locally available and seasonal foods.</li>
+            <li>Compost food waste at home.</li>
+            <li>Use smaller plates to avoid food wastage.</li>
+            <li>Grow kitchen or terrace gardens.</li>
+            <li>Include millets and nutritious cereals in your diet.</li>
+          </ul>
+        </article>
+
+        <article class="theme-card">
+          <div class="theme-header">
+            <span class="theme-num">6</span>
+            <h3>Reduce Waste</h3>
+          </div>
+          <p class="theme-desc">
+            Reduce, reuse and recycle to conserve natural resources, maintain clean surroundings and
+            minimise the environmental impact of waste.
+          </p>
+          <div class="do-label">What can you do?</div>
+          <ul>
+            <li>Segregate wet and dry waste at home.</li>
+            <li>Recycle and reuse newspapers and other materials.</li>
+            <li>Compost agricultural and organic waste.</li>
+            <li>Donate old clothes and books.</li>
+            <li>Avoid dumping waste in public places and water bodies.</li>
+          </ul>
+        </article>
+
+        <article class="theme-card">
+          <div class="theme-header">
+            <span class="theme-num">7</span>
+            <h3>Adopt Healthy Lifestyles</h3>
+          </div>
+          <p class="theme-desc">
+            Protecting biodiversity, planting trees and encouraging sustainable community practices
+            help create a healthier environment for present and future generations.
+          </p>
+          <div class="do-label">What can you do?</div>
+          <ul>
+            <li>Plant trees and medicinal plants.</li>
+            <li>Prefer natural and organic products.</li>
+            <li>Participate in biodiversity conservation.</li>
+            <li>Join or initiate green clubs.</li>
+            <li>Support community food banks, cloth banks and animal shelters.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="pro-planet-note">
+        Be a Pro-Planet Person. Make sustainable choices every day!
+      </div>
+    </section>
+
+    <section class="card" id="games" aria-labelledby="games-heading">
+      <h2 id="games-heading">About the Games</h2>
+      <p>Learning about the environment can be fun and interactive!</p>
+      <p class="muted">
+        The Mission LiFE Game brings the seven themes of Mission LiFE into an engaging digital
+        learning experience. Through interactive games and quizzes, users can explore
+        environment-friendly practices, test their knowledge and learn how small everyday actions
+        contribute to a sustainable future.
+      </p>
+
+      <div class="games-grid">
+        <article class="game-card">
+          <h3>1. Snake &amp; Ladder – Play and Learn</h3>
+          <p>Discover sustainable habits through an interactive Snake &amp; Ladder game.</p>
+          <ul>
+            <li>Roll the dice and move across the game board.</li>
+            <li>Climb ladders by following environment-friendly actions.</li>
+            <li>Avoid snakes representing environmentally harmful practices.</li>
+            <li>Take part in environmental challenges along the way.</li>
+            <li>Reach the final destination while learning about sustainable living.</li>
+          </ul>
+        </article>
+
+        <article class="game-card">
+          <h3>2. Spin the Wheel Quiz – Test Your Knowledge</h3>
+          <p>Challenge yourself with questions based on the seven themes of Mission LiFE.</p>
+          <ul>
+            <li>Spin the wheel to explore environmental themes.</li>
+            <li>Select your preferred difficulty level: Easy, Medium or Hard.</li>
+            <li>Answer environmental awareness questions.</li>
+            <li>Review your answers and learn from the explanations.</li>
+            <li>Earn Eco XP through your participation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="callout" aria-labelledby="gogreen-heading">
+      <h2 id="gogreen-heading">Learn, Play and Go Green!</h2>
+      <p>
+        Every game is an opportunity to discover better ways to protect the environment. Play, learn
+        and put sustainable habits into practice in your everyday life.
+      </p>
+      <p class="hashtags">#MissionLiFE #ChooseLiFE #ProPlanetPerson</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Mission LiFE Game &middot;
+      <a href="help-and-support.html">Help &amp; Support, Privacy Policy &amp; Terms</a>
+    </p>
+  </footer>
+</body>
+</html>
+
